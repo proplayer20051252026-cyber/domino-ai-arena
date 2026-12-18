@@ -13,7 +13,19 @@ jobs:
         run: |
           if [ ! -f domino.zip ]; then echo "no zip found"; exit 0; fi
           mkdir -p /tmp/extract
-          unzip -q domino.zip -d /tmp/extract
+          python3 << 'PY'
+          import zipfile, os, shutil
+          z = zipfile.ZipFile('domino.zip')
+          for info in z.infolist():
+              name = info.filename.replace('\\', '/')
+              if not name or name.endswith('/'):
+                  continue
+              dest = os.path.join('/tmp/extract', name)
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              with z.open(info) as src_f, open(dest, 'wb') as out:
+                  shutil.copyfileobj(src_f, out)
+          PY
+          find /tmp/extract -type f | sort
           src=/tmp/extract
           count=$(find /tmp/extract -mindepth 1 -maxdepth 1 | wc -l)
           if [ "$count" -eq 1 ]; then
