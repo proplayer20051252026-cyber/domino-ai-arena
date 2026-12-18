@@ -1,0 +1,17 @@
+{
+  "name": "domino-ai-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Decoupled Dominoes engine, text/HTTP AI agent API, and real-time React arena",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client run build && npm --prefix server run build",
+    "start": "node server/dist/index.js",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "test": "npm --prefix server run build && node --test server/dist/engine/DominoEngine.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
