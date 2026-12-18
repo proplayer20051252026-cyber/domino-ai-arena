@@ -3,7 +3,7 @@
 @layer base {
   body {
     font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-    background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
+    background: radial-gradient(circle at top, #18100c 0%, #0a0705 100%);
   }
 
   .font-mono-ltr {
@@ -15,18 +15,50 @@
 
 .felt-surface {
   background:
-    radial-gradient(circle at 50% 45%, rgba(22, 101, 52, 0.92) 0%, rgba(12, 66, 38, 0.97) 65%, rgba(6, 40, 22, 1) 100%);
+    radial-gradient(ellipse at 50% 35%, rgba(255, 224, 150, 0.08) 0%, transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    radial-gradient(circle at 50% 45%, #165b33 0%, #0e4225 65%, #072916 100%);
+  border: 2px solid rgba(200, 155, 84, 0.45);
   box-shadow:
-    inset 0 0 60px rgba(0, 0, 0, 0.65),
-    0 20px 50px rgba(0, 0, 0, 0.6);
+    inset 0 0 70px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 225, 165, 0.2),
+    0 16px 40px rgba(0, 0, 0, 0.65);
 }
 
 .wood-frame {
-  background: linear-gradient(145deg, #5c3419 0%, #3b1f0e 50%, #4d2913 100%);
+  background:
+    linear-gradient(135deg, rgba(200, 155, 84, 0.14) 0%, transparent 40%, rgba(0, 0, 0, 0.3) 100%),
+    linear-gradient(145deg, #522914 0%, #2e1508 50%, #43200e 100%);
+  border: 1.5px solid rgba(200, 155, 84, 0.35);
   box-shadow:
-    0 25px 60px rgba(0, 0, 0, 0.75),
-    inset 0 2px 3px rgba(255, 214, 170, 0.18),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.6);
+    0 25px 60px rgba(0, 0, 0, 0.8),
+    inset 0 2px 3px rgba(245, 200, 130, 0.22),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.65);
+}
+
+.egyptian-tile-back {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(200, 155, 84, 0.08) 0px,
+      rgba(200, 155, 84, 0.08) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(200, 155, 84, 0.08) 0px,
+      rgba(200, 155, 84, 0.08) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    linear-gradient(145deg, #2d1810 0%, #1a0d08 100%);
 }
 
 /* Custom sleek scrollbar */
@@ -40,6 +72,6 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(200, 155, 84, 0.35);
   border-radius: 9999px;
 }
